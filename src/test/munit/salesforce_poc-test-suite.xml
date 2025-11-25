@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="salesforce_poc-test-suite.xml" />
+	<munit:test name="salesforce_poc-test-suite-salesforce_pocFlowTest" doc:id="9426e9d3-ad15-457c-b0f4-a1867bad0684" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="96a161f7-3b0e-4de0-9253-bf92e8761759" processor="salesforce:create">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="7afd071a-0592-42ad-8052-74a99e1dce82" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[[&#10;	&#10;]]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<!-- [STUDIO:"Mock when"]<munit-tools:mock-when doc:name="Mock when" doc:id="fcf39a40-2e35-4783-8580-eb4fc49d8f56" processor="salesforce:create">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="7afd071a-0592-42ad-8052-74a99e1dce82" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when> [STUDIO] -->
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="20b3d6b4-ea61-43b0-845e-1c52dd020bb1" >
+				<munit:payload value="#[readUrl('classpath://inputPayload.json')]" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to salesforce_pocFlow" doc:id="6fdebd44-c4d0-40bf-b16a-09aea9b900fe" name="salesforce_pocFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-equals doc:name="Assert equals" doc:id="1fab8700-1ca1-4fa6-a99c-dd1b137f7570" actual='#[{&#10;  "id": null,&#10;  "items": [&#10;    {&#10;      "exception": null,&#10;      "message": null,&#10;      "payload": {&#10;        "success": true,&#10;        "id": "001dN00000kLvQiQAK",&#10;        "errors": [&#10;          &#10;        ]&#10;      },&#10;      "id": "001dN00000kLvQiQAK",&#10;      "statusCode": null,&#10;      "successful": true&#10;    }&#10;  ],&#10;  "successful": true&#10;}]' expected='#[{&#10;  "id": null,&#10;  "items": [&#10;    {&#10;      "exception": null,&#10;      "message": null,&#10;      "payload": {&#10;        "success": true,&#10;        "id": "001dN00000kLvQiQAK",&#10;        "errors": [&#10;          &#10;        ]&#10;      },&#10;      "id": "001dN00000kLvQiQAK",&#10;      "statusCode": null,&#10;      "successful": true&#10;    }&#10;  ],&#10;  "successful": true&#10;}]'/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="salesforce_poc-test-suiteTest" doc:id="4b01226b-2765-4520-85f8-46fdb80e82de" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="597d7df3-0171-4de7-998a-c1f5b981345f" processor="salesforce:update">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="75b4aa48-550f-497b-aad9-bb546f5f18af" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[[&#10;  {&#10;    "Id": "001dN00000k8No9QAE",&#10;    "type": "Account"&#10;  }&#10;]]' />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="c609c0bc-7a51-48ee-8dd2-5b5460d1186e" >
+				<munit:payload value="#[readUrl('classpath://updateSampleInput.json')]" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow Reference" doc:id="4a992df3-2c62-497e-8401-2e3fe6115b84" name="salesforce_pocFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-equals doc:name="Assert equals" doc:id="67cc8279-47d2-4e33-8e0e-463be227e375" actual='#[{&#10;  "id": null,&#10;  "items": [&#10;    {&#10;      "exception": null,&#10;      "message": null,&#10;      "payload": {&#10;        "success": true,&#10;        "id": "001dN00000kLvQiQAK",&#10;        "errors": [&#10;          &#10;        ]&#10;      },&#10;      "id": "001dN00000kLvQiQAK",&#10;      "statusCode": null,&#10;      "successful": true&#10;    }&#10;  ],&#10;  "successful": true&#10;}]' expected='#[{&#10;  "id": null,&#10;  "items": [&#10;    {&#10;      "exception": null,&#10;      "message": null,&#10;      "payload": {&#10;        "success": true,&#10;        "id": "001dN00000kLvQiQAK",&#10;        "errors": [&#10;          &#10;        ]&#10;      },&#10;      "id": "001dN00000kLvQiQAK",&#10;      "statusCode": null,&#10;      "successful": true&#10;    }&#10;  ],&#10;  "successful": true&#10;}]'/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="salesforce_poc-test-suiteErrorTest1" doc:id="31a77914-014e-461b-b79d-4c81206f3879" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="3a805854-2000-4ef0-b2e0-e8ee374e3488" processor="salesforce:query">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="589a8850-77a2-4986-9d46-7e0d0d0ab9d3" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="MULE:EXPRESSION" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<munit:set-event doc:name="Set Event" doc:id="e1719fe7-f084-4e89-95e7-6388328a05f9" >
+				<munit:payload value="#[readUrl('classpath://samplePayload.json')]" />
+			</munit:set-event>
+			<try doc:name="Try" doc:id="070d26de-d5ff-4f78-bba7-655f85992941" >
+				<flow-ref doc:name="Flow Reference" doc:id="c8b6b400-393b-4848-876d-8472cc10d92b" name="salesforce_pocFlow" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="c3c536e0-5bf7-4b2b-bde7-2bf96bdb79ce" type="ANY">
+						<logger level="INFO" doc:name="Logger" doc:id="fc255cff-f494-4f29-8748-2ff7c0bde350" message='#[payload]'/>
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:name="Assert that" doc:id="5a561a2d-1fc5-406d-a7c0-7f49b049a86d" is="#[MunitTools::equalTo('EXPRESSION')]" expression="#[payload.status]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="salesforce_poc-test-suiteTestUpdateErr" doc:id="2ceee7c1-17ed-4564-bffb-e48daa507b32" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="9c857598-8778-4fc7-829a-6023a5a43f17" processor="salesforce:update">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="75b4aa48-550f-497b-aad9-bb546f5f18af" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="SALESFORCE:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="9eec4891-01b5-4b6a-9a43-b8deb1dcd748" >
+				<munit:payload value="#[readUrl('classpath://updateSampleInput.json')]" />
+			</munit:set-event>
+			<try doc:name="Try" doc:id="27b91a78-0ff1-4d7c-b981-6650198e6842" >
+				<flow-ref doc:name="Flow Reference" doc:id="702bbbe5-a7ac-405f-a434-ba69ccddd5eb" name="salesforce_pocFlow"/>
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="7659faad-e22d-40c5-a9cb-3c69f7a7930b" type="ANY">
+						<logger level="INFO" doc:name="Logger" doc:id="6e5e6f8b-99cd-4427-a934-13784edd9075" message='"error handled"'/>
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="bbfb432a-d5d1-4a49-a5cd-a702aef3596c" is="#[MunitTools::equalTo('CONNECTIVITY')]" expression="#[payload.status]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="salesforce_poc-test-suiteTestCreateErr" doc:id="378aaea9-c240-45a0-a2aa-ee2da95cc09b" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="eb2c7d95-04af-4c9d-a2b0-31998107dc22" processor="salesforce:create">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="7afd071a-0592-42ad-8052-74a99e1dce82" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="SALESFORCE:INVALID_INPUT" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="25797261-241a-473e-a9fe-7aca676517a9" >
+				<munit:payload value="#[readUrl('classpath://inputPayload.json')]" />
+			</munit:set-event>
+			<try doc:name="Try" doc:id="52cbcfce-5331-4cda-80a5-92cfd8e30f78" >
+				<flow-ref doc:name="Flow Reference" doc:id="71da2e61-6708-4d7f-a567-f777fd26ba06" name="salesforce_pocFlow"/>
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="2a8907f9-16d7-4f28-999b-1af136353036" type="ANY">
+						<logger level="INFO" doc:name="Logger" doc:id="4f699178-481f-4f58-8877-cac781fdc37b" message='"error handled"'/>
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="883caf12-8193-4a88-bc9e-1ce294320a27" is="#[MunitTools::equalTo('INVALID_INPUT')]" expression="#[payload.status]"/>
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

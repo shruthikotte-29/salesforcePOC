@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="e25f266e-667b-483c-833a-5ec495ccb845" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<salesforce:sfdc-config name="Salesforce_Config" doc:name="Salesforce Config" doc:id="a199742f-fcc2-4ea2-9bad-098a57c0398d" >
+		<salesforce:basic-connection username="kottenewtesting-p05n@force.com" password="Password@123" securityToken="IFQ85ra4Wwvpp2L2h657Rjl5U"/>
+	</salesforce:sfdc-config>
+	<configuration doc:name="Configuration" doc:id="5829874f-c9a8-4970-b231-8f830ee767eb" defaultErrorHandler-ref="global-error-handlerError_Handler" />
+	<flow name="salesforce_pocFlow" doc:id="4b965db8-f417-407f-a408-c39da7854c7a" >
+		<http:listener doc:name="Listener" doc:id="1d5182b5-8257-43d3-859f-948d5a8fb92d" config-ref="HTTP_Listener_config" path="/spocflow"/>
+		<ee:transform doc:name="Transform Message" doc:id="065831d5-0ff0-4455-834a-41621993fa65" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<foreach doc:name="For Each" doc:id="e3ce3bef-727f-414b-bc5b-7eebe93d92b1" collection="#[payload]">
+			<logger level="INFO" doc:name="Logger" doc:id="29396da9-0a1d-464b-a2ea-79d6e9117d4b" message="#[payload]"/>
+			<set-variable value="#[payload]" doc:name="Set Variable" doc:id="8f852788-b8e9-41d9-ad0c-5c5030d8273b" variableName="currentRecord"/>
+			<salesforce:query doc:name="Query" doc:id="589a8850-77a2-4986-9d46-7e0d0d0ab9d3" config-ref="Salesforce_Config">
+				<salesforce:salesforce-query ><![CDATA[SELECT Id FROM Account WHERE Name = ':name'
+]]></salesforce:salesforce-query>
+				<salesforce:parameters ><![CDATA[#[{
+    name: vars.currentRecord.Name
+}]]]></salesforce:parameters>
+			</salesforce:query>
+			<choice doc:name="Choice" doc:id="4198fc86-678b-4278-b307-6196c23fc49f" >
+				<when expression="#[sizeOf(payload) &gt; 0]">
+					<ee:transform doc:name="Transform Message" doc:id="756238aa-e6f7-48d9-802f-45897bf4e93a" >
+						<ee:message >
+							<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+---
+[
+    {
+        Id: payload[0].Id,
+        Website: vars.currentRecord.Website,
+        Type: vars.currentRecord.Type
+    }
+]
+]]></ee:set-payload>
+						</ee:message>
+					</ee:transform>
+					<salesforce:update doc:name="Update" doc:id="75b4aa48-550f-497b-aad9-bb546f5f18af" config-ref="Salesforce_Config" type="Account"/>
+				</when>
+				<otherwise >
+					<ee:transform doc:name="Transform Message" doc:id="5d031c4c-99e1-4088-8d89-4fc1c6691587" >
+						<ee:message >
+							<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+---
+[
+    {
+        Name: vars.currentRecord.Name,
+        Website: vars.currentRecord.Website,
+        Type: vars.currentRecord.Type
+    }
+]
+]]></ee:set-payload>
+						</ee:message>
+					</ee:transform>
+					<salesforce:create doc:name="Create" doc:id="7afd071a-0592-42ad-8052-74a99e1dce82" config-ref="Salesforce_Config" type="Account"/>
+				</otherwise>
+			</choice>
+			<ee:transform doc:name="Transform Message" doc:id="8337e784-cb1c-40d0-9175-791ad7d4f642" >
+				<ee:message >
+					<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+		</foreach>
+		<error-handler ref="global-error-handlerError_Handler" />
+	</flow>
+</mule>

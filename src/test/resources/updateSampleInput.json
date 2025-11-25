@@ -1,0 +1,12 @@
+[
+    {
+        "Name": "shashank",
+        "Type": "Customer",
+        "Website": "www.testing2.com"
+    },
+    {
+        "Name": "Balu",
+        "Type": "Customer",
+        "Website": "www.testing3.com"
+    }
+]
