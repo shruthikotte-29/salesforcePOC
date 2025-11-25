@@ -108,7 +108,7 @@
 			</try>
 		</munit:execution>
 		<munit:validation >
-			<munit-tools:assert-that doc:name="Assert that" doc:id="bbfb432a-d5d1-4a49-a5cd-a702aef3596c" is="#[MunitTools::equalTo('CONNECTIVITY')]" expression="#[payload.status]"/>
+			<munit-tools:assert-that doc:name="Assert that" doc:id="bbfb432a-d5d1-4a49-a5cd-a702aef3596c" is="#[MunitTools::equalTo('Error')]" expression="#[payload.status]"/>
 		</munit:validation>
 	</munit:test>
 	<munit:test name="salesforce_poc-test-suiteTestCreateErr" doc:id="378aaea9-c240-45a0-a2aa-ee2da95cc09b" >
@@ -136,7 +136,35 @@
 			</try>
 		</munit:execution>
 		<munit:validation >
-			<munit-tools:assert-that doc:name="Assert that" doc:id="883caf12-8193-4a88-bc9e-1ce294320a27" is="#[MunitTools::equalTo('INVALID_INPUT')]" expression="#[payload.status]"/>
+			<munit-tools:assert-that doc:name="Assert that" doc:id="883caf12-8193-4a88-bc9e-1ce294320a27" is="#[MunitTools::equalTo('Error')]" expression="#[payload.status]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="salesforce_poc-test-suiteTestError" doc:id="c2317727-052c-4714-a2b9-3d51a840c90e" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="9c59c1e9-3074-49d5-88a7-81a70b369153" processor="salesforce:query">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="589a8850-77a2-4986-9d46-7e0d0d0ab9d3" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="ANY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="142060ef-71b0-424f-8d98-6ff9137ee61e" >
+				<munit:payload value="#[readUrl('classpath://samplePayload.json')]" />
+			</munit:set-event>
+			<try doc:name="Try" doc:id="ff792586-2600-432e-bc2f-c41eec054cc1" >
+				<flow-ref doc:name="Flow Reference" doc:id="a4a47472-157f-43b7-abbd-626b131a53fc" name="salesforce_pocFlow"/>
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="cd61474d-801a-4c0b-a264-18b826db48ba" type="ANY">
+						<logger level="INFO" doc:name="Logger" doc:id="931fbe5f-2c2c-4cc8-b7aa-831844c9cf9b" />
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="dc190b92-9bc5-437d-8b9e-aceef9d2bbcd" is="#[MunitTools::equalTo('error')]" expression="#[payload.status]"/>
 		</munit:validation>
 	</munit:test>
 

@@ -18,30 +18,16 @@ output application/json
 				</ee:message>
 			</ee:transform>
 		</on-error-propagate>
-		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="a12434f1-75e8-4829-8591-67caa02a373d" type="SALESFORCE:CONNECTIVITY">
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="a12434f1-75e8-4829-8591-67caa02a373d" type="SALESFORCE:CONNECTIVITY,SALESFORCE:INVALID_INPUT">
 			<ee:transform doc:name="Transform Message" doc:id="47a50569-f0e7-438c-9a90-80e39f5cc0cf" >
 				<ee:message >
 					<ee:set-payload ><![CDATA[%dw 2.0
 output application/json
 ---
 {
-	"status": "CONNECTIVITY"
+	"status": "Error"
 }
 ]]></ee:set-payload>
-				</ee:message>
-			</ee:transform>
-		</on-error-propagate>
-		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="bcc29582-52f2-42dc-89f8-a4ecb8000af5" type="SALESFORCE:INVALID_INPUT">
-			<ee:transform doc:name="Transform Message" doc:id="203ce44e-aa97-49bc-bd15-644283796999" >
-				<ee:message >
-					<ee:set-payload ><![CDATA[%dw 2.0
-output application/json
----
-{
-	"status": "INVALID_INPUT"
-
-
-}]]></ee:set-payload>
 				</ee:message>
 			</ee:transform>
 		</on-error-propagate>
